@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nível</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+</head>
+<body>
+<h1 class="text-info">Nível</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form1 }}
+    <input type="submit" value="Cadastrar" class="btn btn-success">
+</form>
+{{ niveis }}
+<div class="row">
+
+{% for nivel in niveis %}
+    <div class="col-sm-12 col-md-6 col-lg-3">
+    <div class="card p-2">
+        <div>{{ nivel.id_nivel }}</div>
+        <div>{{ nivel.nome_nivel }}</div>
+        <a href="{% url 'editar_nivel' nivel.id_nivel %}" class="btn btn-warning">Editar</a>
+    </div>
+    </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

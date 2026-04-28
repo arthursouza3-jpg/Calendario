@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editando...</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+</head>
+<body>
+<h1 class="text-primary bg-light p-2">Sistema Gerador de Calendário</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" value="Enviar" class="btn btn-success">
+</form>
+{% for tipo in tipos %}
+    <div class="col-sm-12 col-md-6 col-lg-3">
+    <div class="card">
+        <div>{{ tipo.id_tipo }}</div>
+        <div>{{ tipo.nome_tipo }}</div>
+        <a href="{% url 'editar_tipo' tipo.id_tipo %}" class="btn btn-warning">Editar</a>
+    </div>
+    </div>
+{% endfor %}
+
+
+</body>
+</html>
